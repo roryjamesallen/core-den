@@ -1,0 +1,19 @@
+<button onclick="typeWriter()">Click me</button>
+
+<p id="demo"></p>
+</head>
+<body>
+<script>
+var i=0;
+var txt = 'Bio Page';
+var speed = 66;
+
+function typeWriter() {
+	if (i < txt.length) {
+		document.getElementById("demo").innerHTML +=
+txt.charAt(i);
+	i++;
+	setTimeout(typeWriter, speed);
+	}
+}
+</script>
