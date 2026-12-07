@@ -1,48 +1,61 @@
 <html>
 <head>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>Fin's Page</title>
+	<title>Fin's page</title>
 	
-<style type="text/css">
-	img{width: 600px;}
+	<style type="text/css">
+	img {width: 600px;}
 	
 	#image_wrap {
-		position: relative;
-		left: 500
-	}
+    position: relative; 
+	Left: 500
 	
+}
+
 #image_wrap canvas {
-	position: absolute;
-	left: 550px;
-	top: -60px;
-	background-color: white;
-	z-index: 1;
+    position: absolute;
+    /* We'll mess with these soon */
+    left: 130px;
+    top: -60px;
+
+    /* Make the eyeballs white */
+    background-color: white;
+
+    /* Put the eyes on top for now */
+    z-index: 1;
 }
 
 #image_wrap img {
-	position: relative;
-	z-index: 50;
-	Right: -400;
-	
+  position: relative;
+  z-index: 50;
 }
 </style>
-
-	
+<script>
+function writeText(txt) {
+	document.getElementById("desc").innerhtml = txt;
+}
+</script>
 </head>
   <body>
   <div id="image_wrap" style="position: relative">
     <noscript>
       <!-- Version with normal eyes -->
-        
-      <img src="face.jpg" />
+	  
+      <img src="face.jpg"/>
     </noscript>
     <!-- Transparent and canvas are hidden by default-->
-      <a href="books.html">
-    <img src="face.png" style="display: none" id="noeyes" />
-    <canvas id="canvas" width="600" height="150" style="display: none"></canvas>
-      </a>
+	
+    <img src="face.png" style="display: none" id="noeyes" usemap="#teethmap"/>
+    <canvas id="canvas" width="300" height="150" style="display: none"></canvas>
+	
+	<map name="teethmap">
+		<area shape= "rect" coords="240, 310, 310, 370" alt="bottom teeth" href="books.html">
+		<area shape="rect" coords="238, 168, 290, 210" alt="top teeth" href="bio.html">
+	</map>
+		
 </div>
-      <script type="text/javascript">
+	<script type="text/javascript">
+
 // Set the config
 const eye = {
   // limits of movement
@@ -50,14 +63,14 @@ const eye = {
   limMax: 1.1,
 
   // Left eye position
-  leye_left: 290,
+  leye_left: 250,
   leye_top: 86,
   leye_radius: 20,
   leye_iris: 11,
   leye_pupil: 5,  
 
   // Right eye position
-  reye_left: 57,
+  reye_left: 19,
   reye_top: 80,
   reye_radius: 20,
   reye_iris: 11,
@@ -66,7 +79,7 @@ const eye = {
   pupil_colour: "black",
   iris_colour: "#ff6699",
 
-  //Set bounds on how far away the mouse is
+  // Set bounds on how far away the mouse is
   // considered to be
   //
   // If your eye holes aren't perfectly round, you may
@@ -79,6 +92,8 @@ const eye = {
 };
 </script>
     <script type="text/javascript" src="https://projectsstatic.bentasker.co.uk/MISC/animating_eyes/eyes.js"></script>
-
   </body>
+  
+ 
 </html>
+

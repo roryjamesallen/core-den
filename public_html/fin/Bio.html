@@ -1,40 +1,108 @@
+
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>Bio Page</title>
-<style type="text/css">
-Body {
-	background-color: Black;
-}
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Bio</title>
+<style type="text/css">	
 * {
-font-family: "Courier New";
-color: Green;
+font-family: 'courier new', courier, monospace;
+color: #00cb00;
+background-color: Black;
 }
 .container {
-	display: grid;
-	grid-template-columns: auto auto auto;
-	background-color: black;
-	padding: 10px;
+  display: grid;
+  grid-template-areas:
+    'header header'
+    'menu content';
+  grid-template-columns: 1fr 2fr;
+  gap: 3px;
+  background-color: #00cb00;
+  padding: 5px;
 }
 .container div {
-	background-color: white;
-	border: 10px green;
-	padding: 10px;
-	font-size: 30px;
-	text-align: center;
+  background-color: black;
+  padding: 10px;
 }
+.container div.header {
+  grid-area: header;
+  text-align: center;
+}
+.container div.menu {
+  grid-area: menu;
+}
+.container div.content {
+  grid-area: content;
+}
+.button {
+	border: 2px;
+	border-color: #00cb00;
+	color: #00cb00;
+	background-color: black;
+	cursor: pointer;
+	font-size: 18px;
+	font-style: bold;
+}
+
 </style>
+<script>
+function who() {
+  let x = document.getElementById("myDIV");
+  if (x.innerHTML != "Hello") {
+    x.innerHTML = "I am Finlay Tyson <br> I strive to follow the Reithian principles in all my interactions"
+	+ "<br> I attempt to be politically and socially aware, i do not believe i am morally good but i am also not morally evil"
+	+ "<br> I cherish my friends";
+  } 
+}
+function what() {
+  let x = document.getElementById("myDIV");
+  if (x.innerHTML != "Hello") {
+    x.innerHTML = "Species: Homo Sapien <br> Gender: Male <br> Height: 188cm <br> Handed: Right <br> Hair: Long, Brown, Curly,"
+	+ "<br> Sight: Short <br> Eye Colour: Blue <br> - A man and a brother" ;
+  } 
+}
+function wen() {
+  let x = document.getElementById("myDIV");
+  if (x.innerHTML != "Hello") {
+    x.innerHTML = "Today is the current date, I was born 17th September 2000 my birthday is not today. <br> I am 26 years old <br> my current timezone is GMT ";
+  } 
+}
+function where() {
+  let x = document.getElementById("myDIV");
+  if (x.innerHTML != "Hello") {
+    x.innerHTML = "I reside within the milky way galaxy, Earth, <br> United Kingdom, England, South Yorkshire, Sheffield <p> ";
+  } 
+}
+function why() {
+  let x = document.getElementById("myDIV");
+  if (x.innerHTML != "Hello") {
+    x.innerHTML = "I am the sum of the fingerprint marks of everyone who i have ever met and been impacted by."
+	+ "<br> My enviroment, upbringing and experiences all cobble together";
+  } 
+}
+
+</script>
 </head>
 <body>
 <div class="container">
-	<div>1</div>
-	<div>1</div>
-	<div>1</div>
-	<div>1</div>
-	<div>1</div>
-	<div>1</div>
-	<div>1</div>
-	<div>1</div>
-	<div>1</div>
+	<div class="header"><h1>Hello</h1></div>
+	<div class="menu">
+		<button class="button" onclick="who()">Who am I</button>
+		<br>
+		<button class="button" onclick="what()">What am I</button>
+		<br>
+		<button class="button" onclick="wen()">When am I</button>
+		<br>
+		<button class="button" onclick="where()">Where am I</button>
+		<br>
+		<button class="button" onclick="why()">Why am I</button>
+		<br>
+		<button class="button" onclick="document.location='mirror.html'"; target="_blank";>Who are You</button>
+		</div>
+	<div id="myDIV" class="content"></div>
+</div>
+<p><h3>My actual Brain</h3></p>
+<img style="z-index: -1" src="brain.png" /> 
+
+</script>
 </body>
 </html>

@@ -1,0 +1,241 @@
+sharing
+
+<html>
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Fin's page</title>
+	
+	<style type="text/css">
+	img {width: 600px;}
+	
+	#image_wrap {
+    position: relative; 
+	Left: 500
+	
+}
+
+#image_wrap canvas {
+    position: absolute;
+    /* We'll mess with these soon */
+    left: 130px;
+    top: -60px;
+
+    /* Make the eyeballs white */
+    background-color: white;
+
+    /* Put the eyes on top for now */
+    z-index: 1;
+}
+
+#image_wrap img {
+  position: relative;
+  z-index: 50;
+}
+</style>
+<script>
+function writeText(txt) {
+	document.getElementById("desc").innerhtml = txt;
+}
+</script>
+</head>
+  <body>
+  <div id="image_wrap" style="position: relative">
+    <noscript>
+      <!-- Version with normal eyes -->
+	  
+      <img src="face.jpg"/>
+    </noscript>
+    <!-- Transparent and canvas are hidden by default-->
+	
+    <img src="face.png" style="display: none" id="noeyes" usemap="#teethmap"/>
+    <canvas id="canvas" width="300" height="150" style="display: none"></canvas>
+	
+	<map name="teethmap">
+		<area shape= "rect" coords="240, 310, 310, 370" alt="bottom teeth" href="books.html">
+		<area shape="rect" coords="238, 168, 290, 210" alt="top teeth" href="bio.html">
+	</map>
+		
+</div>
+	<script type="text/javascript">
+
+// Set the config
+const eye = {
+  // limits of movement
+  limMin: 0.0,
+  limMax: 1.1,
+
+  // Left eye position
+  leye_left: 250,
+  leye_top: 86,
+  leye_radius: 20,
+  leye_iris: 11,
+  leye_pupil: 5,  
+
+  // Right eye position
+  reye_left: 19,
+  reye_top: 80,
+  reye_radius: 20,
+  reye_iris: 11,
+  reye_pupil: 5,
+
+  pupil_colour: "black",
+  iris_colour: "#ff6699",
+
+  // Set bounds on how far away the mouse is
+  // considered to be
+  //
+  // If your eye holes aren't perfectly round, you may
+  // need to adjust these to prevent one of the irises
+  // rolling out of view
+  //
+  // These are are all relative to the image
+  max_up: 140,
+  max_down: 20
+};
+</script>
+    <script type="text/javascript" src="https://projectsstatic.bentasker.co.uk/MISC/animating_eyes/eyes.js"></script>
+  </body>
+  
+ 
+</html>
+
+
+Bio
+
+<html>
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Bio</title>
+<style type="text/css">	
+* {
+font-family: 'courier new', courier, monospace;
+color: #00cb00;
+background-color: Black;
+}
+.container {
+  display: grid;
+  grid-template-areas:
+    'header header'
+    'menu content';
+  grid-template-columns: 1fr 2fr;
+  gap: 3px;
+  background-color: #00cb00;
+  padding: 5px;
+}
+.container div {
+  background-color: black;
+  padding: 10px;
+}
+.container div.header {
+  grid-area: header;
+  text-align: center;
+}
+.container div.menu {
+  grid-area: menu;
+}
+.container div.content {
+  grid-area: content;
+}
+.button {
+	border: 2px;
+	border-color: #00cb00;
+	color: #00cb00;
+	background-color: black;
+	cursor: pointer;
+	font-size: 18px;
+	font-style: bold;
+}
+
+</style>
+<script>
+function who() {
+  let x = document.getElementById("myDIV");
+  if (x.innerHTML != "Hello") {
+    x.innerHTML = "I am Finlay Tyson <br> I strive to follow the Reithian principles in all my interactions"
+	+ "<br> I attempt to be politically and socially aware, i do not believe i am morally good but i am also not morally evil"
+	+ "<br> I cherish my friends";
+  } 
+}
+function what() {
+  let x = document.getElementById("myDIV");
+  if (x.innerHTML != "Hello") {
+    x.innerHTML = "Species: Homo Sapien <br> Gender: Male <br> Height: 188cm <br> Handed: Right <br> Hair: Long, Brown, Curly,"
+	+ "<br> Sight: Short <br> Eye Colour: Blue <br> - A man and a brother" ;
+  } 
+}
+function wen() {
+  let x = document.getElementById("myDIV");
+  if (x.innerHTML != "Hello") {
+    x.innerHTML = "Today is the current date, I was born 17th September 2000 my birthday is not today. <br> I am 26 years old <br> my current timezone is GMT ";
+  } 
+}
+function where() {
+  let x = document.getElementById("myDIV");
+  if (x.innerHTML != "Hello") {
+    x.innerHTML = "I reside within the milky way galaxy, Earth, <br> United Kingdom, England, South Yorkshire, Sheffield <p> ";
+  } 
+}
+function why() {
+  let x = document.getElementById("myDIV");
+  if (x.innerHTML != "Hello") {
+    x.innerHTML = "I am the sum of the fingerprint marks of everyone who i have ever met and been impacted by."
+	+ "<br> My enviroment, upbringing and experiences all cobble together";
+  } 
+}
+
+</script>
+</head>
+<body>
+<div class="container">
+	<div class="header"><h1>Hello</h1></div>
+	<div class="menu">
+		<button class="button" onclick="who()">Who am I</button>
+		<br>
+		<button class="button" onclick="what()">What am I</button>
+		<br>
+		<button class="button" onclick="wen()">When am I</button>
+		<br>
+		<button class="button" onclick="where()">Where am I</button>
+		<br>
+		<button class="button" onclick="why()">Why am I</button>
+		<br>
+		<button class="button" onclick="document.location='mirror.html'"; target="_blank";>Who are You</button>
+		</div>
+	<div id="myDIV" class="content"></div>
+</div>
+<p><h3>My actual Brain</h3></p>
+<img style="z-index: -1" src="brain.png" /> 
+
+</script>
+</body>
+</html>
+
+
+boxes
+
+<html>
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Postbox</title>
+<style>
+	.container {
+		position: relative;
+		text-align: center;
+		color: black;
+	}
+	.time-card {
+		position: absolute;
+		top: 400px;
+		left: 50%;
+		transform: translate(-50%, -50%);
+	}
+</style>
+			
+</head>
+<body>
+<div class="container">
+	<img src="postbox.png" >
+	<div class="time-card"><h2>Postboxes Spotted: <br> Victoria: 8<br> Edward VII: <br> George V: <br> Edward VIII: 1<br> George VI: <br> Elizabeth II: 15<br> Charles III: 2</h2></div>
+</div>
+</body>
+</html>
